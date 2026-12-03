@@ -22,6 +22,7 @@ Requires Android 8.0 or newer.
 | Column | Meaning |
 |---|---|
 | Daily / Monthly / Annual / Total | Growth rates of the fitted trend (Annual is CAGR) |
+| Actual | Actual asset price growth (%) from initial to final price in the selected period |
 | Max DD | Largest drop from a previous price peak |
 | R² | How close the price chart is to a smooth exponential (1 means perfectly smooth) |
 
