@@ -29,6 +29,7 @@
     <string name="col_monthly">Monthly</string>
     <string name="col_annual">Annual</string>
     <string name="col_total">Total</string>
+    <string name="col_actual">Actual</string>
     <string name="col_max_dd">Max DD</string>
     <string name="col_r_squared">R²</string>
     <string name="analysis_start_date">Analysis Start Date</string>
@@ -40,6 +41,7 @@
     <string name="desc_monthly">Projected monthly return (%) compounding 30 days.</string>
     <string name="desc_annual">Annualized return (% CAGR) calculated from trend.</string>
     <string name="desc_total">Cumulative trend growth (%) over the whole period.</string>
+    <string name="desc_actual">Actual asset price growth (%) from initial to final price in the selected period.</string>
     <string name="desc_max_dd">Maximum drawdown (%) peak-to-trough drop.</string>
     <string name="desc_r_squared">Coefficient of determination (0 to 1) for trend fit.</string>
 </resources>

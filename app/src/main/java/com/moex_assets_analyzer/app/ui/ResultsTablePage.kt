@@ -117,7 +117,7 @@ fun ResultsTablePageRout(
 
 
 enum class SortingBy{
-    DALY,MONTHLY,ANNUAL,TOTAL,MAX_DD,R_S,NONE
+    DALY,MONTHLY,ANNUAL,TOTAL,ACTUAL,MAX_DD,R_S,NONE
 }
 
 @Composable
@@ -134,6 +134,7 @@ fun ResultsTablePage(
             SortingBy.MONTHLY -> it.monthlyRatePercent
             SortingBy.ANNUAL -> it.annualRatePercent
             SortingBy.TOTAL -> it.totalPeriodReturnPercent
+            SortingBy.ACTUAL -> it.actualReturnPercent
             SortingBy.MAX_DD -> it.maxDrawdownPercent
             SortingBy.R_S -> it.rSquared
             SortingBy.NONE -> 0.0
@@ -257,6 +258,17 @@ fun ResultsTablePage(
                                                 .padding(8.dp)
                                         )
                                         Text(
+                                            stringResource(R.string.col_actual),
+                                            fontWeight = FontWeight.Bold,
+                                            textAlign = TextAlign.Center,
+                                            textDecoration = if (sortingBy == SortingBy.ACTUAL) TextDecoration.Underline else TextDecoration.None,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier
+                                                .width(metricColumnWidth)
+                                                .clickable { sortingBy = SortingBy.ACTUAL }
+                                                .padding(8.dp)
+                                        )
+                                        Text(
                                             stringResource(R.string.col_max_dd),
                                             fontWeight = FontWeight.Bold,
                                             textAlign = TextAlign.Center,
@@ -346,6 +358,15 @@ fun ResultsTablePage(
                                             modifier = Modifier
                                                 .width(metricColumnWidth)
                                                 .background(rateBackgroundColor(item.totalPeriodReturnPercent))
+                                                .padding(8.dp)
+                                        )
+                                        Text(
+                                            text = "${item.actualReturnPercent.format(2)}%",
+                                            textAlign = TextAlign.Center,
+                                            color = rateFontColor(item.actualReturnPercent),
+                                            modifier = Modifier
+                                                .width(metricColumnWidth)
+                                                .background(rateBackgroundColor(item.actualReturnPercent))
                                                 .padding(8.dp)
                                         )
                                         Text(
@@ -533,6 +554,10 @@ fun ResultsHeaderSection(selectedDate: LocalDate?) {
                     MetricExplanationItem(
                         title = stringResource(R.string.col_total),
                         description = stringResource(R.string.desc_total)
+                    )
+                    MetricExplanationItem(
+                        title = stringResource(R.string.col_actual),
+                        description = stringResource(R.string.desc_actual)
                     )
                     MetricExplanationItem(
                         title = stringResource(R.string.col_max_dd),

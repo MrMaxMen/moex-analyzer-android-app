@@ -6,6 +6,7 @@ data class TrendResult(
     val monthlyRatePercent : Double,      // Месячная доходность (%)
     val annualRatePercent: Double,        // Годовая доходность (% годовых, CAGR)
     val totalPeriodReturnPercent: Double, // Рост тренда за весь период (%)
+    val actualReturnPercent: Double = 0.0,// Фактический рост за период (%)
     val maxDrawdownPercent : Double,        //максимальное падение (%)
     val rSquared: Double,                  // Коэффициент детерминации R^2
     val slope: Double = 0.0,      // b: рост ln(цены) за календарный день

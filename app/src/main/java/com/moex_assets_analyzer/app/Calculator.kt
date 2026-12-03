@@ -9,7 +9,7 @@ import kotlin.math.pow
 
 fun calculateTrend(asset: String, records: List<HistoryRecord>): TrendResult = runCatching {
     val validRecords = records.filter { it.close > 0.0 }.sortedBy { it.date }
-    if (validRecords.size < 2) return TrendResult(asset, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+    if (validRecords.size < 2) return TrendResult(asset, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
 
     val startDate = validRecords.first().date
 
@@ -29,7 +29,7 @@ fun calculateTrend(asset: String, records: List<HistoryRecord>): TrendResult = r
         down += dt * dt
     }
 
-    if (down == 0.0) return TrendResult(asset, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+    if (down == 0.0) return TrendResult(asset, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
 
     val b = up / down
     val totalDays = tValues.last()
@@ -49,6 +49,10 @@ fun calculateTrend(asset: String, records: List<HistoryRecord>): TrendResult = r
     val annualRate = (exp(b * 365.0) - 1.0) * 100.0
     val totalPeriodReturn = (exp(b * totalDays) - 1.0) * 100.0
 
+    val firstClose = validRecords.first().close
+    val lastClose = validRecords.last().close
+    val actualReturn = if (firstClose > 0.0) ((lastClose - firstClose) / firstClose) * 100.0 else 0.0
+
     var peak = 0.0
     var worst = 0.0
     for ((_, close) in validRecords) {
@@ -65,12 +69,13 @@ fun calculateTrend(asset: String, records: List<HistoryRecord>): TrendResult = r
         monthlyRatePercent = if (monthlyRate.isNaN()) 0.0 else monthlyRate,
         annualRatePercent = if (annualRate.isNaN()) 0.0 else annualRate,
         totalPeriodReturnPercent = if (totalPeriodReturn.isNaN()) 0.0 else totalPeriodReturn,
+        actualReturnPercent = if (actualReturn.isNaN()) 0.0 else actualReturn,
         maxDrawdownPercent = if (worst.isNaN()) 0.0 else worst,
         rSquared = if (rSquared.isNaN()) 0.0 else rSquared,
         slope = if (b.isNaN()) 0.0 else b,
         intercept = if (a.isNaN()) 0.0 else a
     )
-}.getOrDefault(TrendResult(asset, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+}.getOrDefault(TrendResult(asset, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
 
 
 
